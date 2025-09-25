@@ -1,5 +1,5 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow
+from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox
 
 class Calculator(QMainWindow):
     """
@@ -19,11 +19,22 @@ class Calculator(QMainWindow):
         # 윈도우 제목 설정
         self.setWindowTitle('계산기')
         
+        # 메시지 버튼 생성
+        btn = QPushButton('메시지', self)
+        btn.move(50, 50)
+        btn.clicked.connect(self.showMessage)
+
         # 윈도우 위치와 크기 설정 (x, y, width, height)
         self.setGeometry(300, 300, 400, 500)
         
         # 윈도우를 화면에 표시
         self.show()
+
+    def showMessage(self):
+        """
+        버튼 클릭 시 "Button Clicked" 메시지를 표시하는 메시지 박스를 띄웁니다.
+        """
+        QMessageBox.information(self, '알림', 'Button Clicked')
 
 if __name__ == '__main__':
     # QApplication 인스턴스 생성
