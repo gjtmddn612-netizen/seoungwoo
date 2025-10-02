@@ -1,5 +1,6 @@
 import sys
 from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox
+from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox, QTextEdit, QVBoxLayout
 
 class Calculator(QMainWindow):
     """
@@ -11,6 +12,7 @@ class Calculator(QMainWindow):
         """
         super().__init__()
         self.initUI()
+        self.text_edit = None
 
     def initUI(self):
         """
@@ -18,11 +20,24 @@ class Calculator(QMainWindow):
         """
         # 윈도우 제목 설정
         self.setWindowTitle('계산기')
+
+        # 텍스트 에디터 생성
+        self.text_edit = QTextEdit(self)
         
         # 메시지 버튼 생성
         btn = QPushButton('메시지', self)
         btn.move(50, 50)
         btn.clicked.connect(self.showMessage)
+
+        # 레이아웃 생성 및 위젯 추가
+        layout = QVBoxLayout()
+        layout.addWidget(self.text_edit)
+        layout.addWidget(btn)
+
+        # 중앙 위젯 설정
+        central_widget =QWidget()
+        central_widget.setLayout(layout)
+        self.setCentralWidget(central_widget)
 
         # 윈도우 위치와 크기 설정 (x, y, width, height)
         self.setGeometry(300, 300, 400, 500)
@@ -30,8 +45,10 @@ class Calculator(QMainWindow):
         # 윈도우를 화면에 표시
         self.show()
 
+
     def showMessage(self):
         """
+
         버튼 클릭 시 "Button Clicked" 메시지를 표시하는 메시지 박스를 띄웁니다.
         """
         QMessageBox.information(self, '알림', 'Button Clicked')
@@ -45,3 +62,5 @@ if __name__ == '__main__':
     
     # 이벤트 루프 시작
     sys.exit(app.exec_())
+
+from PyQt5.QtWidgets import QWidget
