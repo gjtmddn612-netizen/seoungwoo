@@ -1,6 +1,7 @@
 import sys
 from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox
 from PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox, QTextEdit, QVBoxLayout
+from PyQt5.QtWidgets import QWidget
 
 class Calculator(QMainWindow):
     """
@@ -12,7 +13,6 @@ class Calculator(QMainWindow):
         """
         super().__init__()
         self.initUI()
-        self.text_edit = None
 
     def initUI(self):
         """
@@ -29,10 +29,15 @@ class Calculator(QMainWindow):
         btn.move(50, 50)
         btn.clicked.connect(self.showMessage)
 
+        # Clear 버튼 생성
+        clear_btn = QPushButton('Clear', self)
+        clear_btn.clicked.connect(self.clearText)
+
         # 레이아웃 생성 및 위젯 추가
         layout = QVBoxLayout()
         layout.addWidget(self.text_edit)
         layout.addWidget(btn)
+        layout.addWidget(clear_btn)
 
         # 중앙 위젯 설정
         central_widget =QWidget()
@@ -48,11 +53,17 @@ class Calculator(QMainWindow):
 
     def showMessage(self):
         """
-
         버튼 클릭 시 "Button Clicked" 메시지를 표시하는 메시지 박스를 띄웁니다.
+        버튼 클릭 시 텍스트 에디터에 "Button Clicked"를 추가합니다.
         """
         QMessageBox.information(self, '알림', 'Button Clicked')
+        self.text_edit.append("Button Clicked")
 
+    def clearText(self):
+        """
+        텍스트 에디터의 내용을 모두 지웁니다.
+        """
+        self.text_edit.clear()
 if __name__ == '__main__':
     # QApplication 인스턴스 생성
     app = QApplication(sys.argv)
@@ -62,5 +73,3 @@ if __name__ == '__main__':
     
     # 이벤트 루프 시작
     sys.exit(app.exec_())
-
-from PyQt5.QtWidgets import QWidget
